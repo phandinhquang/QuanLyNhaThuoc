@@ -1,0 +1,182 @@
+﻿using System;
+using System.Data;
+using System.IO;
+using System.Text;
+using System.Windows.Forms;
+
+namespace QLNhaThuoc.Helper
+{
+    /// <summary>
+    /// Helper class ?? Xuất d? li?u ra file Excel (CSV format)
+    /// Không c?n th? vi?n bên ngoài, t??ng thích v?i .NET Framework 4.7.2
+    /// </summary>
+    public static class ExcelExporter
+    {
+        /// <summary>
+        /// Xuất DataGridView ra file CSV (có th? m? Bạng Excel)
+        /// </summary>
+        public static void ExportToCSV(DataGridView dgv, string fileName = "Export")
+        {
+            try
+            {
+                // Hi?n th? h?p tho?i ch?n v? trí l?u file
+                SaveFileDialog saveFileDialog = new SaveFileDialog();
+                saveFileDialog.Filter = "CSV files (*.csv)|*.csv|All files (*.*)|*.*";
+                saveFileDialog.FilterIndex = 1;
+                saveFileDialog.FileName = $"{fileName}_{DateTime.Now:yyyyMMdd_HHmmss}.csv";
+                saveFileDialog.RestoreDirectory = true;
+
+                if (saveFileDialog.ShowDialog() == DialogResult.OK)
+                {
+                    // T?o StringBuilder ?? xây d?ng n?i dung CSV
+                    StringBuilder sb = new StringBuilder();
+
+                    // Thêm tiêu ?? c?t
+                    for (int i = 0; i < dgv.Columns.Count; i++)
+                    {
+                        if (dgv.Columns[i].Visible)
+                        {
+                            sb.Append(dgv.Columns[i].HeaderText);
+                            if (i < dgv.Columns.Count - 1)
+                                sb.Append(",");
+                        }
+                    }
+                    sb.AppendLine();
+
+                    // Thêm d? li?u t?ng dòng
+                    foreach (DataGridViewRow row in dgv.Rows)
+                    {
+                        if (!row.IsNewRow)
+                        {
+                            for (int i = 0; i < dgv.Columns.Count; i++)
+                            {
+                                if (dgv.Columns[i].Visible)
+                                {
+                                    var cellValue = row.Cells[i].Value?.ToString() ?? "";
+                                    
+                                    // X? lý d?u phá (") trong text
+                                    if (cellValue.Contains(",") || cellValue.Contains("\"") || cellValue.Contains("\n"))
+                                    {
+                                        cellValue = "\"" + cellValue.Replace("\"", "\"\"") + "\"";
+                                    }
+                                    
+                                    sb.Append(cellValue);
+                                    if (i < dgv.Columns.Count - 1)
+                                        sb.Append(",");
+                                }
+                            }
+                            sb.AppendLine();
+                        }
+                    }
+
+                    // Ghi file v?i encoding UTF-8 (có BOM ?? Excel nh?n d?ng ti?ng Vi?t)
+                    File.WriteAllText(saveFileDialog.FileName, sb.ToString(), Encoding.UTF8);
+
+                    // H?i ng??i dùng có Muốn mở file không
+                    if (MessageBox.Show("Xuất file thành công!\nBạn có muốn mở file không?", 
+                        "Thành công", MessageBoxButtons.YesNo, MessageBoxIcon.Information) == DialogResult.Yes)
+                    {
+                        System.Diagnostics.Process.Start(saveFileDialog.FileName);
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"Lỗi khi xuất file: {ex.Message}", "Lỗi", 
+                    MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+        }
+
+        /// <summary>
+        /// Xuất DataGridView ra file Excel s? d?ng HTML format
+        /// File này có th? m? tr?c ti?p Bạng Excel v?i format ??p h?n CSV
+        /// </summary>
+        public static void ExportToExcel(DataGridView dgv, string fileName = "Export", string title = "Báo cáo")
+        {
+            try
+            {
+                SaveFileDialog saveFileDialog = new SaveFileDialog();
+                saveFileDialog.Filter = "Excel files (*.xls)|*.xls|All files (*.*)|*.*";
+                saveFileDialog.FilterIndex = 1;
+                saveFileDialog.FileName = $"{fileName}_{DateTime.Now:yyyyMMdd_HHmmss}.xls";
+                saveFileDialog.RestoreDirectory = true;
+
+                if (saveFileDialog.ShowDialog() == DialogResult.OK)
+                {
+                    StringBuilder sb = new StringBuilder();
+                    
+                    // Thêm header HTML v?i encoding UTF-8
+                    sb.AppendLine("<html xmlns:x=\"urn:schemas-microsoft-com:office:excel\">");
+                    sb.AppendLine("<head>");
+                    sb.AppendLine("<meta http-equiv=\"Content-Type\" content=\"text/html; charset=utf-8\" />");
+                    sb.AppendLine("<!--[if gte mso 9]><xml><x:ExcelWorkbook><x:ExcelWorksheets><x:ExcelWorksheet>");
+                    sb.AppendLine($"<x:Name>{title}</x:Name>");
+                    sb.AppendLine("<x:WorksheetOptions><x:Print><x:ValidPrinterInfo/></x:Print></x:WorksheetOptions>");
+                    sb.AppendLine("</x:ExcelWorksheet></x:ExcelWorksheets></x:ExcelWorkbook></xml><![endif]-->");
+                    sb.AppendLine("<style>");
+                    sb.AppendLine("table { border-collapse: collapse; width: 100%; }");
+                    sb.AppendLine("th { background-color: #4CAF50; color: white; font-weight: bold; padding: 8px; border: 1px solid #ddd; text-align: center; }");
+                    sb.AppendLine("td { padding: 8px; border: 1px solid #ddd; }");
+                    sb.AppendLine("h2 { text-align: center; color: #333; }");
+                    sb.AppendLine("</style>");
+                    sb.AppendLine("</head>");
+                    sb.AppendLine("<body>");
+                    
+                    // Thêm tiêu ??
+                    sb.AppendLine($"<h2>{title}</h2>");
+                    sb.AppendLine($"<p>Ngày xuất: {DateTime.Now:dd/MM/yyyy HH:mm:ss}</p>");
+                    
+                    // B?t ??u Bạng
+                    sb.AppendLine("<table>");
+                    
+                    // Thêm header
+                    sb.AppendLine("<tr>");
+                    foreach (DataGridViewColumn col in dgv.Columns)
+                    {
+                        if (col.Visible)
+                        {
+                            sb.AppendLine($"<th>{col.HeaderText}</th>");
+                        }
+                    }
+                    sb.AppendLine("</tr>");
+                    
+                    // Thêm d? li?u
+                    foreach (DataGridViewRow row in dgv.Rows)
+                    {
+                        if (!row.IsNewRow)
+                        {
+                            sb.AppendLine("<tr>");
+                            foreach (DataGridViewColumn col in dgv.Columns)
+                            {
+                                if (col.Visible)
+                                {
+                                    var cellValue = row.Cells[col.Index].Value?.ToString() ?? "";
+                                    sb.AppendLine($"<td>{cellValue}</td>");
+                                }
+                            }
+                            sb.AppendLine("</tr>");
+                        }
+                    }
+                    
+                    sb.AppendLine("</table>");
+                    sb.AppendLine("</body>");
+                    sb.AppendLine("</html>");
+
+                    // Ghi file
+                    File.WriteAllText(saveFileDialog.FileName, sb.ToString(), Encoding.UTF8);
+
+                    if (MessageBox.Show("Xuất file Excel thành công!\nBạn có muốn mở file không?", 
+                        "Thành công", MessageBoxButtons.YesNo, MessageBoxIcon.Information) == DialogResult.Yes)
+                    {
+                        System.Diagnostics.Process.Start(saveFileDialog.FileName);
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"Lỗi khi xuất file Excel: {ex.Message}", "Lỗi", 
+                    MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+        }
+    }
+}

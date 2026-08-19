@@ -1,0 +1,70 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "E:\\Desktop\\Tien\\HUIT\\Nam3\\HK1\\Software Engineer\\DoAn\\CNPM\\QLNhaThuoc\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{98780264-A9E4-4F0D-BEEB-1E767488E314}|QLNhaThuoc\\QLNhaThuoc.csproj|e:\\desktop\\tien\\huit\\nam3\\hk1\\software engineer\\doan\\cnpm\\qlnhathuoc\\qlnhathuoc\\form\\uc_khachhang.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
+      "RelativeMoniker": "D:0:0:{98780264-A9E4-4F0D-BEEB-1E767488E314}|QLNhaThuoc\\QLNhaThuoc.csproj|solutionrelative:qlnhathuoc\\form\\uc_khachhang.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{98780264-A9E4-4F0D-BEEB-1E767488E314}|QLNhaThuoc\\QLNhaThuoc.csproj|e:\\desktop\\tien\\huit\\nam3\\hk1\\software engineer\\doan\\cnpm\\qlnhathuoc\\qlnhathuoc\\form\\uc_khachhang.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{98780264-A9E4-4F0D-BEEB-1E767488E314}|QLNhaThuoc\\QLNhaThuoc.csproj|solutionrelative:qlnhathuoc\\form\\uc_khachhang.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{98780264-A9E4-4F0D-BEEB-1E767488E314}|QLNhaThuoc\\QLNhaThuoc.csproj|e:\\desktop\\tien\\huit\\nam3\\hk1\\software engineer\\doan\\cnpm\\qlnhathuoc\\qlnhathuoc\\helper\\excelexporter.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{98780264-A9E4-4F0D-BEEB-1E767488E314}|QLNhaThuoc\\QLNhaThuoc.csproj|solutionrelative:qlnhathuoc\\helper\\excelexporter.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 2,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "ExcelExporter.cs",
+              "DocumentMoniker": "E:\\Desktop\\Tien\\HUIT\\Nam3\\HK1\\Software Engineer\\DoAn\\CNPM\\QLNhaThuoc\\QLNhaThuoc\\Helper\\ExcelExporter.cs",
+              "RelativeDocumentMoniker": "QLNhaThuoc\\Helper\\ExcelExporter.cs",
+              "ToolTip": "E:\\Desktop\\Tien\\HUIT\\Nam3\\HK1\\Software Engineer\\DoAn\\CNPM\\QLNhaThuoc\\QLNhaThuoc\\Helper\\ExcelExporter.cs",
+              "RelativeToolTip": "QLNhaThuoc\\Helper\\ExcelExporter.cs",
+              "ViewState": "AgIAABYBAAAAAAAAAEBVwAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-14T08:27:11.517Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "UC_KhachHang.cs",
+              "DocumentMoniker": "E:\\Desktop\\Tien\\HUIT\\Nam3\\HK1\\Software Engineer\\DoAn\\CNPM\\QLNhaThuoc\\QLNhaThuoc\\Form\\UC_KhachHang.cs",
+              "RelativeDocumentMoniker": "QLNhaThuoc\\Form\\UC_KhachHang.cs",
+              "ToolTip": "E:\\Desktop\\Tien\\HUIT\\Nam3\\HK1\\Software Engineer\\DoAn\\CNPM\\QLNhaThuoc\\QLNhaThuoc\\Form\\UC_KhachHang.cs",
+              "RelativeToolTip": "QLNhaThuoc\\Form\\UC_KhachHang.cs",
+              "ViewState": "AgIAALkBAAAAAAAAAIBZwAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-14T08:25:38.53Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "UC_KhachHang.cs [Design]",
+              "DocumentMoniker": "E:\\Desktop\\Tien\\HUIT\\Nam3\\HK1\\Software Engineer\\DoAn\\CNPM\\QLNhaThuoc\\QLNhaThuoc\\Form\\UC_KhachHang.cs",
+              "RelativeDocumentMoniker": "QLNhaThuoc\\Form\\UC_KhachHang.cs",
+              "ToolTip": "E:\\Desktop\\Tien\\HUIT\\Nam3\\HK1\\Software Engineer\\DoAn\\CNPM\\QLNhaThuoc\\QLNhaThuoc\\Form\\UC_KhachHang.cs [Design]",
+              "RelativeToolTip": "QLNhaThuoc\\Form\\UC_KhachHang.cs [Design]",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-14T08:24:25.361Z",
+              "EditorCaption": " [Design]"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

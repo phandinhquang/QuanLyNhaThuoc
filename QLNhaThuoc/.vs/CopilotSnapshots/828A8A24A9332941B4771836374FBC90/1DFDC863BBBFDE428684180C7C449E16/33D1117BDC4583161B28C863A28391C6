@@ -1,0 +1,240 @@
+﻿using System;
+using System.Data;
+using System.Linq;
+using System.Windows.Forms;
+using QLNhaThuoc.Database;
+using QLNhaThuoc.Database.Entities;
+
+namespace QLNhaThuoc.Form
+{
+    public partial class UC_KhachHang : UserControl
+    {
+        private string currentMaKH = null; // Biến lưu mã KH đang chọn (null = chế độ thêm mới)
+
+        public UC_KhachHang()
+        {
+            InitializeComponent();
+            SetupEvents();
+        }
+
+        protected override void OnLoad(EventArgs e)
+        {
+            base.OnLoad(e);
+            if (!this.DesignMode)
+            {
+                ConfigGrid();
+                LoadData();
+            }
+        }
+
+        private void ConfigGrid()
+        {
+            dgvKhachHang.AutoGenerateColumns = false;
+            // Map tên cột Designer với tên cột trong Database
+            if (dgvKhachHang.Columns["colMaKH"] != null) dgvKhachHang.Columns["colMaKH"].DataPropertyName = "MaKhachHang";
+            if (dgvKhachHang.Columns["colHoTen"] != null) dgvKhachHang.Columns["colHoTen"].DataPropertyName = "TenKhachHang";
+            if (dgvKhachHang.Columns["colGioiTinh"] != null) dgvKhachHang.Columns["colGioiTinh"].DataPropertyName = "GioiTinh";
+            if (dgvKhachHang.Columns["colSDT"] != null) dgvKhachHang.Columns["colSDT"].DataPropertyName = "SDT";
+            if (dgvKhachHang.Columns["colSoLanMua"] != null) dgvKhachHang.Columns["colSoLanMua"].DataPropertyName = "SoLanMua";
+        }
+
+        private void LoadData()
+        {
+            try
+            {
+                using (var db = new DbThuocContext())
+                {
+                    var listKH = db.KhachHangs
+                        .Select(kh => new
+                        {
+                            kh.MaKhachHang,
+                            kh.TenKhachHang,
+                            kh.GioiTinh,
+                            kh.SDT,
+                            kh.SoLanMua
+                        })
+                        .OrderByDescending(x => x.MaKhachHang)
+                        .ToList();
+
+                    dgvKhachHang.DataSource = listKH;
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Lỗi tải dữ liệu: " + ex.Message);
+            }
+        }
+
+        private void SetupEvents()
+        {
+            // Click Grid -> Đổ dữ liệu lên form để sửa
+            dgvKhachHang.CellClick += (s, e) => {
+                if (e.RowIndex >= 0 && e.RowIndex < dgvKhachHang.Rows.Count)
+                {
+                    var item = dgvKhachHang.Rows[e.RowIndex].DataBoundItem;
+                    dynamic data = item;
+
+                    currentMaKH = data.MaKhachHang; // Lưu lại mã để biết đang sửa ai
+                    txtHoTen.Text = data.TenKhachHang;
+                    txtSDT.Text = data.SDT;
+
+                    if (data.GioiTinh == "Nam") radNam.Checked = true;
+                    else radNu.Checked = true;
+                }
+            };
+
+            // Gán sự kiện cho các nút
+            if (btnLuu != null) btnLuu.Click += btnLuu_Click;
+            if (btnHuy != null) btnHuy.Click += (s, e) => ClearInputs();
+            if (btnXoa != null) btnXoa.Click += (s, e) => XoaKhachHang();
+            if (btnTimKiem != null) btnTimKiem.Click += btnTimKiem_Click;
+
+            // --- THÊM SỰ KIỆN CHO NÚT LÀM MỚI ---
+            if (btnLamMoi != null) btnLamMoi.Click += btnLamMoi_Click;
+        }
+
+        // --- HÀM XỬ LÝ NÚT LÀM MỚI ---
+        private void btnLamMoi_Click(object sender, EventArgs e)
+        {
+            txtTimKiem.Text = ""; // Xóa ô tìm kiếm
+            LoadData();           // Tải lại toàn bộ danh sách
+            ClearInputs();        // Xóa trắng các ô nhập liệu
+        }
+
+        private void btnLuu_Click(object sender, EventArgs e)
+        {
+            if (string.IsNullOrWhiteSpace(txtHoTen.Text)) { MessageBox.Show("Vui lòng nhập họ tên!"); return; }
+            if (string.IsNullOrWhiteSpace(txtSDT.Text)) { MessageBox.Show("Vui lòng nhập số điện thoại!"); return; }
+
+            try
+            {
+                using (var db = new DbThuocContext())
+                {
+                    KhachHang kh;
+
+                    // TRƯỜNG HỢP 1: THÊM MỚI (nếu chưa chọn ai trên lưới)
+                    if (string.IsNullOrEmpty(currentMaKH))
+                    {
+                        kh = new KhachHang();
+                        kh.MaKhachHang = GenerateNewMaKH(db); // Sinh mã mới
+                        kh.SoLanMua = 0;
+                        db.KhachHangs.Add(kh);
+                    }
+                    // TRƯỜNG HỢP 2: CẬP NHẬT (nếu đã chọn 1 người)
+                    else
+                    {
+                        kh = db.KhachHangs.Find(currentMaKH);
+                        if (kh == null) { MessageBox.Show("Khách hàng không tồn tại!"); return; }
+                    }
+
+                    // Gán thông tin chung
+                    kh.TenKhachHang = txtHoTen.Text.Trim();
+                    kh.SDT = txtSDT.Text.Trim();
+                    kh.GioiTinh = radNam.Checked ? "Nam" : "Nữ";
+
+                    db.SaveChanges();
+
+                    MessageBox.Show(string.IsNullOrEmpty(currentMaKH) ? "Thêm mới thành công!" : "Cập nhật thành công!");
+
+                    LoadData();   // Tải lại lưới
+                    ClearInputs(); // Xóa trắng form
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Lỗi lưu dữ liệu: " + ex.Message);
+            }
+        }
+
+        private void btnTimKiem_Click(object sender, EventArgs e)
+        {
+            string keyword = txtTimKiem.Text.Trim().ToLower();
+            try
+            {
+                using (var db = new DbThuocContext())
+                {
+                    var ketQua = db.KhachHangs
+                        .Where(kh => kh.TenKhachHang.ToLower().Contains(keyword) ||
+                                     kh.SDT.Contains(keyword))
+                        .Select(kh => new
+                        {
+                            kh.MaKhachHang,
+                            kh.TenKhachHang,
+                            kh.GioiTinh,
+                            kh.SDT,
+                            kh.SoLanMua
+                        })
+                        .ToList();
+
+                    dgvKhachHang.DataSource = ketQua;
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Lỗi tìm kiếm: " + ex.Message);
+            }
+        }
+
+        private void XoaKhachHang()
+        {
+            if (string.IsNullOrEmpty(currentMaKH))
+            {
+                MessageBox.Show("Vui lòng chọn khách hàng trên bảng để xóa!");
+                return;
+            }
+
+            if (MessageBox.Show($"Bạn muốn xóa khách hàng {txtHoTen.Text}?", "Xác nhận", MessageBoxButtons.YesNo, MessageBoxIcon.Warning) == DialogResult.Yes)
+            {
+                try
+                {
+                    using (var db = new DbThuocContext())
+                    {
+                        var kh = db.KhachHangs.Find(currentMaKH);
+                        if (kh != null)
+                        {
+                            db.KhachHangs.Remove(kh);
+                            db.SaveChanges();
+                            MessageBox.Show("Đã xóa!");
+                            LoadData();
+                            ClearInputs();
+                        }
+                    }
+                }
+                catch
+                {
+                    MessageBox.Show("Không thể xóa (Khách hàng này đã có dữ liệu mua hàng).");
+                }
+            }
+        }
+
+        private void ClearInputs()
+        {
+            currentMaKH = null; // Quan trọng: Đặt về null để nút Lưu hiểu là đang thêm mới
+            txtHoTen.Clear();
+            txtSDT.Clear();
+            radNam.Checked = true;
+            dgvKhachHang.ClearSelection();
+            txtHoTen.Focus();
+        }
+
+        // Hàm sinh mã KH dạng KH001, KH002...
+        private string GenerateNewMaKH(DbThuocContext db)
+        {
+            var maxKH = db.KhachHangs
+                          .OrderByDescending(x => x.MaKhachHang)
+                          .FirstOrDefault();
+
+            if (maxKH != null)
+            {
+                // Cắt bỏ "KH" và lấy số
+                string phanSo = maxKH.MaKhachHang.Substring(2);
+                if (int.TryParse(phanSo, out int soCu))
+                {
+                    return "KH" + (soCu + 1).ToString("D3");
+                }
+            }
+            // Nếu chưa có ai hoặc lỗi format cũ -> Reset về KH001
+            return "KH001";
+        }
+    }
+}

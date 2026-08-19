@@ -1,0 +1,71 @@
+C:\Users\asus\Desktop\QLNhaThuoc\QLNhaThuoc\bin\Debug\QLNhaThuoc.exe.config
+C:\Users\asus\Desktop\QLNhaThuoc\QLNhaThuoc\bin\Debug\QLNhaThuoc.exe
+C:\Users\asus\Desktop\QLNhaThuoc\QLNhaThuoc\bin\Debug\QLNhaThuoc.pdb
+C:\Users\asus\Desktop\QLNhaThuoc\QLNhaThuoc\bin\Debug\EntityFramework.dll
+C:\Users\asus\Desktop\QLNhaThuoc\QLNhaThuoc\bin\Debug\EntityFramework.SqlServer.dll
+C:\Users\asus\Desktop\QLNhaThuoc\QLNhaThuoc\bin\Debug\EntityFramework.xml
+C:\Users\asus\Desktop\QLNhaThuoc\QLNhaThuoc\bin\Debug\EntityFramework.SqlServer.xml
+C:\Users\asus\Desktop\QLNhaThuoc\QLNhaThuoc\obj\Debug\QLNhaThuoc.csproj.AssemblyReference.cache
+C:\Users\asus\Desktop\QLNhaThuoc\QLNhaThuoc\obj\Debug\QLNhaThuoc.Form.FormMain.resources
+C:\Users\asus\Desktop\QLNhaThuoc\QLNhaThuoc\obj\Debug\QLNhaThuoc.Form.UC_BanThuoc.resources
+C:\Users\asus\Desktop\QLNhaThuoc\QLNhaThuoc\obj\Debug\QLNhaThuoc.Form.UC_KhachHang.resources
+C:\Users\asus\Desktop\QLNhaThuoc\QLNhaThuoc\obj\Debug\QLNhaThuoc.Form.UC_KhoHang.resources
+C:\Users\asus\Desktop\QLNhaThuoc\QLNhaThuoc\obj\Debug\QLNhaThuoc.Properties.Resources.resources
+C:\Users\asus\Desktop\QLNhaThuoc\QLNhaThuoc\obj\Debug\QLNhaThuoc.csproj.GenerateResource.cache
+C:\Users\asus\Desktop\QLNhaThuoc\QLNhaThuoc\obj\Debug\QLNhaThuoc.csproj.CoreCompileInputs.cache
+C:\Users\asus\Desktop\QLNhaThuoc\QLNhaThuoc\obj\Debug\QLNhaThuoc.csproj.Up2Date
+C:\Users\asus\Desktop\QLNhaThuoc\QLNhaThuoc\obj\Debug\QLNhaThuoc.exe
+C:\Users\asus\Desktop\QLNhaThuoc\QLNhaThuoc\obj\Debug\QLNhaThuoc.pdb
+C:\Users\asus\Desktop\QLNhaThuoc\QLNhaThuoc\obj\Debug\QLNhaThuoc.exe.config
+C:\Users\asus\Desktop\QLNhaThuoc\QLNhaThuoc\obj\Debug\QLNhaThuoc.Form.UC_HoaDon.resources
+C:\Users\asus\Desktop\QLNhaThuoc\QLNhaThuoc\obj\Debug\QLNhaThuoc.Form.UC_NhapThuoc.resources
+C:\Users\asus\Desktop\CNPM\QLNhaThuoc\QLNhaThuoc\bin\Debug\QLNhaThuoc.exe.config
+C:\Users\asus\Desktop\CNPM\QLNhaThuoc\QLNhaThuoc\bin\Debug\QLNhaThuoc.exe
+C:\Users\asus\Desktop\CNPM\QLNhaThuoc\QLNhaThuoc\bin\Debug\QLNhaThuoc.pdb
+C:\Users\asus\Desktop\CNPM\QLNhaThuoc\QLNhaThuoc\bin\Debug\EntityFramework.dll
+C:\Users\asus\Desktop\CNPM\QLNhaThuoc\QLNhaThuoc\bin\Debug\EntityFramework.SqlServer.dll
+C:\Users\asus\Desktop\CNPM\QLNhaThuoc\QLNhaThuoc\bin\Debug\EntityFramework.xml
+C:\Users\asus\Desktop\CNPM\QLNhaThuoc\QLNhaThuoc\bin\Debug\EntityFramework.SqlServer.xml
+C:\Users\asus\Desktop\CNPM\QLNhaThuoc\QLNhaThuoc\obj\Debug\QLNhaThuoc.csproj.AssemblyReference.cache
+C:\Users\asus\Desktop\CNPM\QLNhaThuoc\QLNhaThuoc\obj\Debug\QLNhaThuoc.exe.config
+C:\Users\asus\Desktop\CNPM\QLNhaThuoc\QLNhaThuoc\obj\Debug\QLNhaThuoc.Form.FormMain.resources
+C:\Users\asus\Desktop\CNPM\QLNhaThuoc\QLNhaThuoc\obj\Debug\QLNhaThuoc.Form.UC_BanThuoc.resources
+C:\Users\asus\Desktop\CNPM\QLNhaThuoc\QLNhaThuoc\obj\Debug\QLNhaThuoc.Form.UC_HoaDon.resources
+C:\Users\asus\Desktop\CNPM\QLNhaThuoc\QLNhaThuoc\obj\Debug\QLNhaThuoc.Form.UC_KhachHang.resources
+C:\Users\asus\Desktop\CNPM\QLNhaThuoc\QLNhaThuoc\obj\Debug\QLNhaThuoc.Form.UC_KhoHang.resources
+C:\Users\asus\Desktop\CNPM\QLNhaThuoc\QLNhaThuoc\obj\Debug\QLNhaThuoc.Form.UC_NhapThuoc.resources
+C:\Users\asus\Desktop\CNPM\QLNhaThuoc\QLNhaThuoc\obj\Debug\QLNhaThuoc.Properties.Resources.resources
+C:\Users\asus\Desktop\CNPM\QLNhaThuoc\QLNhaThuoc\obj\Debug\QLNhaThuoc.csproj.GenerateResource.cache
+C:\Users\asus\Desktop\CNPM\QLNhaThuoc\QLNhaThuoc\obj\Debug\QLNhaThuoc.csproj.CoreCompileInputs.cache
+C:\Users\asus\Desktop\CNPM\QLNhaThuoc\QLNhaThuoc\obj\Debug\QLNhaThuoc.csproj.Up2Date
+C:\Users\asus\Desktop\CNPM\QLNhaThuoc\QLNhaThuoc\obj\Debug\QLNhaThuoc.exe
+C:\Users\asus\Desktop\CNPM\QLNhaThuoc\QLNhaThuoc\obj\Debug\QLNhaThuoc.pdb
+E:\Desktop\Tien\HUIT\Nam3\HK1\Software Engineer\DoAn\CNPM\QLNhaThuoc\QLNhaThuoc\bin\Debug\QLNhaThuoc.exe.config
+E:\Desktop\Tien\HUIT\Nam3\HK1\Software Engineer\DoAn\CNPM\QLNhaThuoc\QLNhaThuoc\bin\Debug\QLNhaThuoc.exe
+E:\Desktop\Tien\HUIT\Nam3\HK1\Software Engineer\DoAn\CNPM\QLNhaThuoc\QLNhaThuoc\bin\Debug\QLNhaThuoc.pdb
+E:\Desktop\Tien\HUIT\Nam3\HK1\Software Engineer\DoAn\CNPM\QLNhaThuoc\QLNhaThuoc\bin\Debug\BouncyCastle.Cryptography.dll
+E:\Desktop\Tien\HUIT\Nam3\HK1\Software Engineer\DoAn\CNPM\QLNhaThuoc\QLNhaThuoc\bin\Debug\EntityFramework.dll
+E:\Desktop\Tien\HUIT\Nam3\HK1\Software Engineer\DoAn\CNPM\QLNhaThuoc\QLNhaThuoc\bin\Debug\EntityFramework.SqlServer.dll
+E:\Desktop\Tien\HUIT\Nam3\HK1\Software Engineer\DoAn\CNPM\QLNhaThuoc\QLNhaThuoc\bin\Debug\itextsharp.dll
+E:\Desktop\Tien\HUIT\Nam3\HK1\Software Engineer\DoAn\CNPM\QLNhaThuoc\QLNhaThuoc\bin\Debug\BouncyCastle.Cryptography.xml
+E:\Desktop\Tien\HUIT\Nam3\HK1\Software Engineer\DoAn\CNPM\QLNhaThuoc\QLNhaThuoc\bin\Debug\EntityFramework.xml
+E:\Desktop\Tien\HUIT\Nam3\HK1\Software Engineer\DoAn\CNPM\QLNhaThuoc\QLNhaThuoc\bin\Debug\EntityFramework.SqlServer.xml
+E:\Desktop\Tien\HUIT\Nam3\HK1\Software Engineer\DoAn\CNPM\QLNhaThuoc\QLNhaThuoc\bin\Debug\itextsharp.xml
+E:\Desktop\Tien\HUIT\Nam3\HK1\Software Engineer\DoAn\CNPM\QLNhaThuoc\QLNhaThuoc\obj\Debug\QLNhaThuoc.csproj.AssemblyReference.cache
+E:\Desktop\Tien\HUIT\Nam3\HK1\Software Engineer\DoAn\CNPM\QLNhaThuoc\QLNhaThuoc\obj\Debug\QLNhaThuoc.Form.FormDangNhap.resources
+E:\Desktop\Tien\HUIT\Nam3\HK1\Software Engineer\DoAn\CNPM\QLNhaThuoc\QLNhaThuoc\obj\Debug\QLNhaThuoc.Form.FormMain.resources
+E:\Desktop\Tien\HUIT\Nam3\HK1\Software Engineer\DoAn\CNPM\QLNhaThuoc\QLNhaThuoc\obj\Debug\QLNhaThuoc.Form.UC_BanThuoc.resources
+E:\Desktop\Tien\HUIT\Nam3\HK1\Software Engineer\DoAn\CNPM\QLNhaThuoc\QLNhaThuoc\obj\Debug\QLNhaThuoc.Form.UC_ChiTietPhieuNhap.resources
+E:\Desktop\Tien\HUIT\Nam3\HK1\Software Engineer\DoAn\CNPM\QLNhaThuoc\QLNhaThuoc\obj\Debug\QLNhaThuoc.Form.UC_HoaDon.resources
+E:\Desktop\Tien\HUIT\Nam3\HK1\Software Engineer\DoAn\CNPM\QLNhaThuoc\QLNhaThuoc\obj\Debug\QLNhaThuoc.Form.UC_KhachHang.resources
+E:\Desktop\Tien\HUIT\Nam3\HK1\Software Engineer\DoAn\CNPM\QLNhaThuoc\QLNhaThuoc\obj\Debug\QLNhaThuoc.Form.UC_KhoHang.resources
+E:\Desktop\Tien\HUIT\Nam3\HK1\Software Engineer\DoAn\CNPM\QLNhaThuoc\QLNhaThuoc\obj\Debug\QLNhaThuoc.Form.UC_NhapThuoc.resources
+E:\Desktop\Tien\HUIT\Nam3\HK1\Software Engineer\DoAn\CNPM\QLNhaThuoc\QLNhaThuoc\obj\Debug\QLNhaThuoc.Form.UC_TongQuan.resources
+E:\Desktop\Tien\HUIT\Nam3\HK1\Software Engineer\DoAn\CNPM\QLNhaThuoc\QLNhaThuoc\obj\Debug\QLNhaThuoc.Properties.Resources.resources
+E:\Desktop\Tien\HUIT\Nam3\HK1\Software Engineer\DoAn\CNPM\QLNhaThuoc\QLNhaThuoc\obj\Debug\QLNhaThuoc.csproj.GenerateResource.cache
+E:\Desktop\Tien\HUIT\Nam3\HK1\Software Engineer\DoAn\CNPM\QLNhaThuoc\QLNhaThuoc\obj\Debug\QLNhaThuoc.csproj.CoreCompileInputs.cache
+E:\Desktop\Tien\HUIT\Nam3\HK1\Software Engineer\DoAn\CNPM\QLNhaThuoc\QLNhaThuoc\obj\Debug\QLNhaThuoc.csproj.Up2Date
+E:\Desktop\Tien\HUIT\Nam3\HK1\Software Engineer\DoAn\CNPM\QLNhaThuoc\QLNhaThuoc\obj\Debug\QLNhaThuoc.exe
+E:\Desktop\Tien\HUIT\Nam3\HK1\Software Engineer\DoAn\CNPM\QLNhaThuoc\QLNhaThuoc\obj\Debug\QLNhaThuoc.pdb
+E:\Desktop\Tien\HUIT\Nam3\HK1\Software Engineer\DoAn\CNPM\QLNhaThuoc\QLNhaThuoc\obj\Debug\QLNhaThuoc.exe.config
+E:\Desktop\Tien\HUIT\Nam3\HK1\Software Engineer\DoAn\CNPM\QLNhaThuoc\QLNhaThuoc\obj\Debug\QLNhaThuoc.Form.UC_BaoCao.resources
